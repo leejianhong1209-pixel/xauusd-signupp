@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAUUSD 外匯報單 · 付費訂閱</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* 基礎樣式重置與字型 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0e1a 0%, #141a2b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    /* 主卡片 */
+    .card {
+      max-width: 580px;
+      width: 100%;
+      background: rgba(20, 28, 45, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2rem 1.8rem 2.2rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    /* 徽章 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 215, 0, 0.12);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      color: #f5d742;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      margin-bottom: 1.4rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .gold-highlight {
+      background: linear-gradient(135deg, #f9e05d, #f5b82e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .subhead {
+      color: #a8b5d9;
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-top: 0.2rem;
+      margin-bottom: 1.8rem;
+      border-left: 3px solid #f5b82e;
+      padding-left: 0.9rem;
+      background: rgba(255, 215, 0, 0.03);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* 訂閱方案卡片區 */
+    .pricing-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .plan-card {
+      background: rgba(12, 18, 32, 0.5);
+      border-radius: 24px;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .plan-card:hover {
+      background: rgba(255, 215, 0, 0.05);
+      border-color: rgba(255, 215, 0, 0.2);
+    }
+
+    .plan-card.selected {
+      border-color: #f5b82e;
+      background: rgba(255, 215, 0, 0.08);
+      box-shadow: 0 0 0 1px #f5b82e;
+    }
+
+    .plan-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-name {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1.1rem;
+    }
+
+    .plan-duration {
+      font-size: 0.8rem;
+      color: #7b89b0;
+      margin-top: 2px;
+    }
+
+    .plan-price {
+      font-weight: 700;
+      color: #f5d742;
+      font-size: 1.2rem;
+      background: rgba(255, 215, 0, 0.08);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+    }
+
+    /* 表單 */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #bcc7e6;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background: rgba(8, 12, 24, 0.7);
+      border-radius: 60px;
+      padding: 0.1rem 0.1rem 0.1rem 1.2rem;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #f5b82e;
+      box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.2);
+    }
+
+    .input-wrapper i {
+      color: #7b89b0;
+      font-size: 0.9rem;
+      margin-right: 8px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.9rem 0.8rem 0.9rem 0;
+      color: #f0f4ff;
+      font-size: 0.95rem;
+      outline: none;
+      font-weight: 400;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #5f6d92;
+      font-weight: 300;
+      font-size: 0.9rem;
+    }
+
+    /* 主要按鈕 */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #f5d742, #e8b82a);
+      border: none;
+      border-radius: 60px;
+      padding: 1rem 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0b0e1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(245, 184, 46, 0.25);
+      margin-top: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      background: linear-gradient(135deg, #fade5a, #f0c233);
+      box-shadow: 0 8px 24px rgba(245, 184, 46, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary.loading {
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .btn-primary.loading i {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 訊息提示 */
+    .toast-message {
+      margin-top: 1.2rem;
+      background: rgba(0, 255, 170, 0.08);
+      border: 1px solid rgba(0, 255, 170, 0.2);
+      border-radius: 40px;
+      padding: 0.8rem 1rem;
+      color: #b0f0d0;
+      font-size: 0.85rem;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(4px);
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .toast-message.show {
+      display: flex;
+    }
+
+    .toast-message.error {
+      background: rgba(255, 70, 70, 0.08);
+      border-color: rgba(255, 70, 70, 0.2);
+      color: #f8b0b0;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .footnote {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #5f6d92;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .footnote i {
+      color: #f5b82e;
+      font-size: 0.6rem;
+    }
+
+    /* 付款資訊區 (模擬) */
+    .payment-info {
+      background: rgba(8, 12, 24, 0.5);
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.8rem;
+      border: 1px dashed rgba(255, 215, 0, 0.2);
+      display: none;
+    }
+
+    .payment-info.show {
+      display: block;
+    }
+
+    .payment-info p {
+      color: #bcc7e6;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .payment-info .address {
+      background: #0b0e1a;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      color: #f5d742;
+      font-family: monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      border: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: #7b89b0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 6px;
+      transition: color 0.2s;
+    }
+
+    .copy-btn:hover {
+      color: #f5d742;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.8rem 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      .plan-card { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .plan-price { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- 品牌標示 -->
+  <div class="badge">
+    <i class="fas fa-chart-line"></i> 即時報單 · 黃金
+  </div>
+
+  <h1>
+    <span class="gold-highlight">XAUUSD</span> 外匯報單
+  </h1>
+  <div class="subhead">
+    <i class="fas fa-arrow-right" style="color: #f5b82e; margin-right: 6px;"></i>
+    專業交易信號 · 付費訂閱 · 每日更新
+  </div>
+
+  <!-- 訂閱方案 -->
+  <div class="pricing-grid" id="pricingGrid">
+    <div class="plan-card" data-plan="3months" data-price="80">
+      <div class="plan-info">
+        <span class="plan-name">三個月方案</span>
+        <span class="plan-duration"><i class="far fa-calendar-alt"></i> 90 天</span>
+      </div>
+      <div class="plan-price">80 USDT</div>
+    </div>
+    <div class="plan-card" data-plan="6months" data-price="150">
+      <div class="plan-info">
+        <span class="plan-name">六個月方案</span>
+        <span class="plan-duration"><i class="far fa-calendar-alt"></i> 180 天</span>
+      </div>
+      <div class="plan-price">150 USDT</div>
+    </div>
+    <div class="plan-card" data-plan="12months" data-price="200">
+      <div class="plan-info">
+        <span class="plan-name">一年方案</span>
+        <span class="plan-duration"><i class="far fa-calendar-alt"></i> 365 天</span>
+      </div>
+      <div class="plan-price">200 USDT</div>
+    </div>
+  </div>
+
+  <!-- 註冊表單 -->
+  <form id="signupForm">
+    <div class="form-group">
+      <label for="fullname"><i class="fas fa-user-circle" style="margin-right: 6px;"></i> 你的姓名</label>
+      <div class="input-wrapper">
+        <i class="fas fa-user"></i>
+        <input type="text" id="fullname" placeholder="請輸入真實姓名" required autocomplete="name">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="email"><i class="fas fa-envelope" style="margin-right: 6px;"></i> 電子信箱</label>
+      <di
